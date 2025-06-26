@@ -24,12 +24,13 @@ with open("user.json", "r") as file:
 # 3. Запишите обновленные данные обратно в файл JSON с использованием менеджера контекста.
 
 import json
+
 with open("user.json", "r") as file:
     data = json.load(file)
 
-data[name] = 29
-with open("user.json", "w") as file:
-json.dump(date, file, ensure_ascii=False, indent=2)
+data["age"] = 29
+with open("user.json", "w+") as file:
+    json.dump(date, file, ensure_ascii=False, indent=1 )
 
 print("Возраст пользователя обновлен.")
 
