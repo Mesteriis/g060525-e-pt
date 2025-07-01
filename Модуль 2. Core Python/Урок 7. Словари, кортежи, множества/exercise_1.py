@@ -17,6 +17,23 @@ employees = {
     "Charlie": {"age": 35, "department": "Finance", "salary": 7000}
 }
 employees["Alex"] = {"age": 40, "department": "Marketing", "salary": 8000}
+print("імена всіх працівників")
+for name in employees:
+    print(name)
+
+employees["David"] = {"age": 28, "department": "IT", "salary": 6500}
+total_salary = (sum(emp["salary"] for emp in employees.values()))
+print(f"Загальна сума: {total_salary} ")
+
+employees["Alice"][ "salary"] = 5500
+employees.pop ("Charlie")
+
+for name,info in employees.items():
+    print(f"{name} працює в {info['department']} і отримує {info['salary']} Возраст: {info["age"]}")
+
+
+
+
 # Задача 2: Управление запасами товаров
 # У вас есть словарь, содержащий информацию о запасах товаров в магазине.
 # Необходимо провести различные операции с этими данными.
@@ -29,8 +46,16 @@ employees["Alex"] = {"age": 40, "department": "Marketing", "salary": 8000}
 # 5. Добавьте новый товар "Dates" с количеством 15 и ценой 4.
 # 6. Выведите общую стоимость всех товаров (количество * цена для каждого товара и сумма этих значений).
 #
-# inventory = {
-#     "Apples": {"quantity": 50, "price": 2},
-#     "Bananas": {"quantity": 30, "price": 1},
-#     "Cherries": {"quantity": 20, "price": 3},
-# }
+
+inventory = {
+    "Apples": {"quantity": 50, "price": 2},
+    "Bananas": {"quantity": 30, "price": 1},
+    "Cherries": {"quantity": 20, "price": 3},
+    }
+inventory.pop ("Cherries")
+inventory["Dates"] = {"quantity": 15, "price": 4}
+
+for name in inventory:
+    print(name)
+inventory["Apples"]["quantity"] = 60
+
