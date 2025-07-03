@@ -35,7 +35,7 @@ jobs:
 
       - name: Commit changes
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
+          git config --local user.email "maxjamchuk@users.noreply.github.com"
+          git config --local user.name "Maks Iamchuk"
           git add CONTRIBUTORS.md
           git diff --quiet && git diff --staged --quiet || (git commit -m "Update progress" && git push)
