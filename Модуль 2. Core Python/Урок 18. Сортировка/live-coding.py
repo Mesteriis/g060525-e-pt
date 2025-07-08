@@ -75,3 +75,39 @@ print(my_dict_sorted_vals)
 # Тема: Cортировка с all, any, isinstance
 # Покажите в режиме live-coding и объясните:
 # - Как использовать isinstance, all и any при сортировке.
+# isinstance() — проверка типа данных
+# isinstance(<объект>, <тип_данных>)
+print('# isinstance()')
+x = 5
+print(isinstance(x, int))  # True
+print(isinstance(x, float))  # False
+print(isinstance(x, str))  # False
+print(isinstance(x, list))  # False
+print(isinstance(x, (int, list)))  # True
+
+
+print()
+print('# isinstance() 2')
+data = [2, 1, 10, 11, 'a', '13', 0, 'h']
+numbers = list(filter(lambda n: isinstance(n, int), data))
+# numbers = list(filter(lambda n: type(n) == int, data))  # не рекомендуется
+
+numbers.sort()
+print(numbers)
+
+print()
+print('# all() и any()')
+# all() — возвращает True, если все элементы соответствуют условию
+# any() — возвращает True, если хотя бы один элемент соответствуют условию
+digits = list(range(1, 11))
+
+print(all(d > 5 for d in digits))  # False
+print(any(d > 5 for d in digits))  # True
+
+if all(d < 100 for d in digits):
+    sorted_data_1 = sorted(digits)
+    print(sorted_data_1)
+
+if any(d > 9 for d in digits):
+    sorted_data_2 = sorted(digits, reverse=True)
+    print(sorted_data_2)
