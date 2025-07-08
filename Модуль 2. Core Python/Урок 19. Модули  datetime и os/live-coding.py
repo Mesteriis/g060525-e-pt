@@ -133,3 +133,99 @@ print(another_after_9_and_half_weeks)
 # Покажите в режиме live-coding и объясните:
 # - Как работать с модулем os.
 # - Основные команды: getcwd, listdir, mkdir, remove, rmdir, rename.
+
+import os
+
+# .getcwd()
+print('# текущая директория')
+print(os.getcwd())
+
+print()
+
+# .chdir()
+print('# сменить директорию')
+# r - перед строкой - raw-string
+# чаще всего нужно для путей
+os.chdir(r'C:\Users\Maks\PycharmProjects\g060525-e-pt\Модуль 2. Core Python\Урок 18. Сортировка')
+print(os.getcwd())
+
+print()
+
+# .listdir()
+# вывод директорий и файлов
+files_and_dirs = os.listdir(r'C:\Users\Maks\PycharmProjects\g060525-e-pt')
+print(files_and_dirs)
+
+print()
+
+# .mkdir()
+# создание папки
+os.mkdir('new_dir')
+
+# .rmdir()
+# удаление папки
+os.rmdir('new_dir')
+
+# .rename()
+# переименование файла или папки
+os.mkdir('dir_for_rename')
+os.rename('dir_for_rename', 'renamed')
+os.rmdir('renamed')
+
+# .makedirs()
+# создание вложенных папок
+os.makedirs('folder_1/folder_2/folder_3')
+
+# .removedirs()
+# удаление вложенных папок
+os.removedirs('folder_1/folder_2/folder_3')
+
+print()
+
+# .path.exists()
+# проверка существования файла или директории
+print(os.path.exists('folder_1'))
+print(os.path.exists('homework.py'))
+
+print()
+
+# .stat()
+# информация о файле
+info = os.stat('homework.py')
+print(info)
+
+# .system()
+# системные команды
+os.system('dir')
+os.system('echo "Hello terminal"')
+
+print()
+# .path.split()
+# разделение пути на директорию и файл
+p = r'C:\Users\Maks\PycharmProjects\g060525-e-pt\Модуль 2. Core Python\Урок 18. Сортировка\examples.py'
+d, f = os.path.split(p)
+print(d)
+print(f)
+
+print()
+# .path.isfile() - является ли путь файлом
+# .path.isdir() - является ли путь папкой
+print(os.path.isdir(d))
+print(os.path.isdir(f))
+print(os.path.isfile(d))
+print(os.path.isfile(f))
+
+print()
+# .path.abspath()
+# извлекает абсолютный путь до указанного файла
+print(os.path.abspath('examples.py'))
+os.chdir(r'C:\Users\Maks\PycharmProjects\g060525-e-pt\Модуль 2. Core Python\Урок 19. Модули  datetime и os')
+print(os.path.abspath('examples.py'))
+
+print()
+# .path.relpath()
+# относительный путь от одной директории к другой
+start = os.getcwd()
+target = r'C:\Users\Maks\PycharmProjects\g060525-e-pt\.github\scripts\bash\config.sh'
+relative_path = os.path.relpath(target, start)
+print(relative_path)
