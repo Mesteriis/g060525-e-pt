@@ -9,7 +9,7 @@ class Point:
         return ((self.x - other_point.x) ** 2 + (self.y - other_point.y) ** 2) ** 0.5
 
 
-point1 = Point(10, -8)
+point1 = Point(10, 8)
 point2 = Point(12, 5)
 
 dist = point1.dist_to(point2)

@@ -7,8 +7,7 @@ class Point:
         self.y = y
 
     def dist_to(self, other_point: Point) -> float:
-        # TODO: реализовать формулу вычисления расстояния между двумя точками
-        pass
+        return ((self.x - other_point.x) ** 2 + (self.y - other_point.y) ** 2) ** 0.5
 
 
 # Дано две точки на координатной плоскости
