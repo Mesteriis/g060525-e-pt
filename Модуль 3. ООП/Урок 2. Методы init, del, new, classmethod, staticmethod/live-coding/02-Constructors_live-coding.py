@@ -19,17 +19,31 @@ class Connection:
         print(f"Осталось активных подключений: {Connection.active_connections}")
 
 
-def main():
-    print("Инициализация подключений...")
-    conn1 = Connection("Alice")
-    conn2 = Connection("Bob")
 
-    print("Удаление одного подключения...")
-    del conn1
+print("Инициализация подключений...")
+conn1 = Connection("Alice")
+conn2 = Connection("Bob")
+conn3 = Connection("Charlie")
+conn4 = Connection("David")
+conn5 = Connection("Eugene")
 
-    print("Удаление второго подключения...")
-    del conn2
+print('---')
+print(conn1.active_connections)
+print(conn2.active_connections)
+print(conn3.active_connections)
+print(conn4.active_connections)
+print(conn5.active_connections)
+print('---')
+
+print("Удаление одного подключения...")
+del conn1
+
+print("Удаление второго подключения...")
+del conn2
+
+while True:
+    pass
+
+print('После этого сообщения сработает очистка памяти и все пользователи будут удалены')
 
 
-if __name__ == "__main__":
-    main()
