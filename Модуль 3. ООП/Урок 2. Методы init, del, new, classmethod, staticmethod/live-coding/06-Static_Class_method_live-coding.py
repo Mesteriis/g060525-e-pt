@@ -18,8 +18,10 @@ class Temperature:
 
 def main():
     t1 = Temperature(25)             # напрямую в °C
-    t2 = Temperature.from_fahrenheit(77)  # через classmethod
+    t2 = Temperature.from_fahrenheit(98)  # через classmethod
 
+    print(t1)
+    print(t2)
 
 if __name__ == "__main__":
     main()

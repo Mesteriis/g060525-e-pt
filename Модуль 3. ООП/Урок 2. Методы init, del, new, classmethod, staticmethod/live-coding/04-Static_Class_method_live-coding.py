@@ -14,17 +14,21 @@ class Vector:
     def validate(cls, arg):
         return cls.MIN_COORD <= arg <= cls.MAX_COORD
 
-    @staticmethod
-    def norm2(x, y):
-        return x * x + y * y
+
 
     def get_coord(self):
         return self.x, self.y
 
 
+    @staticmethod
+    def norm2(x, y):
+        return x * x + y * y
+
 def main():
     v = Vector(10, 20)
     print(v.get_coord())
+    e = Vector(101, 20)
+    print(e.get_coord())  # останутся нулевыми
 
 
 if __name__ == '__main__':
