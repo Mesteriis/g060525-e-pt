@@ -58,12 +58,14 @@ class Truck(Vehicle):
 if __name__ == "__main__":
     # Создаём автомобиль
     car = Car("Toyota", "Corolla")  # Вызовется __init__ из Car и из Vehicle
+    car2 = Car("Porsche", "936")
 
     # Создаём велосипед
     bike = Bike("BMX", 40)  # Вызовется __init__ из Bike и из Vehicle
 
     # Создаём грузовик
     truck = Truck("Volvo", 20)  # Вызовется __init__ из Truck и из Vehicle
+    truck2 = Truck("MAN", 40)
 
     # Выводим общее количество транспортных средств
     Vehicle.get_total()  # Вызываем метод класса от самого класса
