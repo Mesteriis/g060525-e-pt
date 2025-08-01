@@ -22,8 +22,10 @@ def main():
     # Тестирование
     print(issubclass(SoftwareEngineer, Engineer))  # Output: True
     print(issubclass(SoftwareEngineer, Employee))  # Output: True
+    print(issubclass(SoftwareEngineer, object))  # Output: True
     print(issubclass(Manager, Engineer))  # Output: False
     print(issubclass(Intern, Employee))  # Output: True
+    print(issubclass(bool, int))  # Output: True
 
 
 if __name__ == "__main__":
