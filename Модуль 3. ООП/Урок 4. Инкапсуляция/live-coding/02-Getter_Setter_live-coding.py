@@ -42,12 +42,12 @@ class BankAccount:
         else:
             print("Недостаточно средств или некорректная сумма")
 
+
 def main():
     acc = BankAccount("Иван", 1000)
 
     print("Владелец счёта:", acc.owner)
     print("Текущий баланс:", acc.get_balance())
-
     acc.deposit(500)
     print("После пополнения:", acc.get_balance())
 

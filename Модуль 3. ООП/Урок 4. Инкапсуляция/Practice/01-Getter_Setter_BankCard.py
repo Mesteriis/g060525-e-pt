@@ -14,7 +14,32 @@
 
 
 class BankCard:
-    pass
+    def __init__(self, card_number, pin):
+        # Приватные атрибуты — с двойным подчёркиванием
+        self.__card_number = card_number
+        self.__pin = None  # Инициализируем pin, затем задаём через сеттер
+        self.set_pin(pin)  # Применим валидацию при создании
+
+    def get_card_number(self):
+        """
+        Геттер: возвращает номер карты.
+        """
+        return self.__card_number
+
+    def set_pin(self, new_pin):
+        """
+        Сеттер: изменяет PIN-код, если он строка из ровно 4 цифр.
+        """
+        if isinstance(new_pin, str) and new_pin.isdigit() and len(new_pin) == 4:
+            self.__pin = new_pin
+        else:
+            raise ValueError("PIN-код должен быть строкой из 4 цифр")
+
+    def check_pin(self, pin_input):
+        """
+        Проверяет введённый PIN.
+        """
+        return pin_input == self.__pin
 
 
 # Пример использования
