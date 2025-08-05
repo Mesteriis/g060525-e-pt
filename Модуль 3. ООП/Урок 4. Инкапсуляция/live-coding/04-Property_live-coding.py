@@ -24,7 +24,7 @@ class Car:
     @property
     def model(self):
         """Геттер для model"""
-        return self.__model
+        return self.__model[0]
 
     @model.setter
     def model(self, value):

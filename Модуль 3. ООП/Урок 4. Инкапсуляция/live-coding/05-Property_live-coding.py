@@ -7,7 +7,7 @@ class BankAccount:
     @property
     def balance(self):
         """Геттер для баланса"""
-        return self.__balance
+        return '$' + str(self.__balance)
 
     @balance.setter
     def balance(self, value):

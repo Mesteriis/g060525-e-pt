@@ -16,7 +16,36 @@
 
 
 class Circle:
-    pass
+    def __init__(self, radius):
+        # Используем сеттер для установки с проверкой
+        self.radius = radius
+
+    # --- Свойство radius ---
+    @property
+    def radius(self):
+        """
+        Геттер для радиуса.
+        """
+        return self.__radius
+
+    @radius.setter
+    def radius(self, value):
+        """
+        Сеттер с валидацией: радиус должен быть положительным числом.
+        """
+        if isinstance(value, (int, float)) and value > 0:
+            self.__radius = value
+        else:
+            raise ValueError("Радиус должен быть положительным числом")
+
+    # --- Свойство area (только для чтения) ---
+    @property
+    def area(self):
+        """
+        Только геттер: возвращает площадь круга.
+        Формула: π * r² (используется 3.14).
+        """
+        return 3.14 * self.__radius ** 2
 
 
 # Пример использования
