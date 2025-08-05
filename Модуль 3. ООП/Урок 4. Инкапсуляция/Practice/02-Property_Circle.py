@@ -17,8 +17,9 @@
 from math import pi
 
 class Circle:
+
     def __init__(self, radius):
-        self.radius = radius
+        self.__radius = radius
 
     @property
     def area(self):
