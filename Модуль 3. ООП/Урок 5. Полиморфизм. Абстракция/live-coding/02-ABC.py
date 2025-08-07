@@ -26,6 +26,7 @@ class Bitcoin(PaymentMethod):
     def pay(self, amount):
         return f"Оплата {amount} BTC через Bitcoin-кошелёк."
 
+
 def process_payment(method: PaymentMethod, amount):
     print(method.pay(amount))
 
