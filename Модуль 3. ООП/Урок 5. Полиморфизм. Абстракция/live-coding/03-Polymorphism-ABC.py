@@ -80,7 +80,7 @@ def describe_animal(animal: Animal):
 
 # --- Точка входа ---
 def main():
-    animals = [Dog(), Cat(), Parrot()]
+    animals = [Dog(), Cat(), Parrot(), Cat(), Cat(), Cat()]
 
     # Обходим список разных животных и вызываем их поведение
     for animal in animals:

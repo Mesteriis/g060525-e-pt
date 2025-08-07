@@ -31,7 +31,7 @@ def start_journey(vehicles):
 
 def main():
     # Создаём список разных транспортов
-    garage = [Car(), Bicycle(), Boat()]
+    garage = [Car(), Bicycle(), Boat(), Bicycle(), Bicycle(), Car(), Bicycle(), Bicycle()]
 
     # Все объекты вызываются одинаково, благодаря полиморфизму
     start_journey(garage)
