@@ -5,25 +5,25 @@
 # а также позволяет реализовать логику валидации и модификации при доступе к данным.
 
 # В Python инкапсуляция реализуется соглашением: 
-# _protected — защищённый атрибут (не рекомендуется трогать извне)
+# _protected — защищённый атрибут (не рекомендуется трогать извне, соглашение)
 # __private — "приватный" атрибут (name mangling: _ClassName__attribute)
 
 # === Класс Car с инкапсуляцией ===
 class Car:
     def __init__(self, model, year):
         # Приватные атрибуты — начинаются с двойного подчёркивания
-        self.__model = model
+        self._model = model
         self.__year = year
 
     # Геттер (метод для безопасного получения значения)
     def get_model(self):
-        return self.__model
+        return self._model
 
     # Сеттер (метод для безопасного изменения значения)
     def set_model(self, model):
         # Простейшая валидация — модель должна быть строкой
         if isinstance(model, str):
-            self.__model = model
+            self._model = model
         else:
             raise ValueError("Model must be a string")
 
@@ -46,12 +46,15 @@ def main():
     print("Модель:", car.get_model())  # Вывод: Toyota
 
     # Изменяем год выпуска через сеттер
-    car.set_year(2021)
+    car.set_year(2020)
     print("Год выпуска:", car.get_year())  # Вывод: 2021
 
     # --- Доступ к "приватным" атрибутам снаружи (не рекомендуется, но возможно) ---
     # Python не делает атрибуты по-настоящему приватными — применяется "name mangling":
-    print("Прямой доступ к __model через _Car__model:", car._Car__model)
+    # car._model = 'BMW'  # атрибут по факту не защищён, потому что разрешает прямой доступ
+    # car.__year = 2022  # изменений не произойдёт, потому что метод приватный
+    # car._Car__year = 2022  # так можно обратиться, но ПОЖАЛУЙСТА НЕ НАДО
+    print("Прямой доступ к _model через:", car._model)
     print("Прямой доступ к __year через _Car__year:", car._Car__year)
 
     # Почему это не нарушает инкапсуляцию?
