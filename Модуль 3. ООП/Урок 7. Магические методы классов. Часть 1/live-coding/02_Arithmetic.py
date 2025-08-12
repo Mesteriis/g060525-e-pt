@@ -21,6 +21,8 @@ class Money:
     def __add__(self, other):
         if isinstance(other, Money):
             return Money(self.amount + other.amount)
+        if isinstance(other, (int, float)):
+            return Money(self.amount + other)
         return NotImplemented
 
     def __mul__(self, factor):
@@ -38,7 +40,7 @@ class Money:
             return Money(self.amount // divisor)
         return NotImplemented
 
-    def __repr__(self):
+    def __str__(self):
         return f"{self.amount}₽"
 
 
@@ -50,6 +52,8 @@ def main():
     print(wallet1 * 2)         # 3000₽  (__mul__)
     print(wallet1 / 3)         # 500.0₽ (__truediv__)
     print(wallet1 // 400)      # 3₽    (__floordiv__)
+
+    print(wallet1 + 100.5)
 
 
 if __name__ == "__main__":

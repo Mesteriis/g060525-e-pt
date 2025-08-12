@@ -14,6 +14,7 @@
 
 from functools import total_ordering
 
+
 @total_ordering
 class Box:
     def __init__(self, volume):
@@ -29,7 +30,7 @@ class Box:
             return NotImplemented
         return self.volume < other.volume
 
-    def __repr__(self):
+    def __str__(self):
         return f"Box({self.volume})"
 
 
@@ -45,6 +46,6 @@ def main():
     print(b1 > b2)   # False (__gt__ генерируется автоматически)
     print(b2 >= b1)  # True  (__ge__ генерируется автоматически)
 
-
+    print(dir(b1))
 if __name__ == "__main__":
     main()

@@ -30,7 +30,9 @@ class Person:
         Два объекта считаются равными, если у них совпадают имя и возраст.
         """
         if isinstance(other, Person):
-            return self.name == other.name and self.age == other.age
+            return self.age == other.age
+        if isinstance(other, int):
+            return self.age == other
         return False  # Сравнение с объектом другого типа всегда False
 
     def __ne__(self, other):
@@ -83,12 +85,16 @@ class Person:
         """
         return f"Person(name={self.name!r}, age={self.age})"
 
+    def __str__(self):
+        return f"{self.name}: {self.age}"
+
 
 def main():
     # Создаём несколько объектов для тестирования
     p1 = Person("Alice", 30)
     p2 = Person("Bob", 25)
     p3 = Person("Alice", 30)
+    p4 = Person("Charlie", 30)
 
     # Проверка равенства
     print(p1 == p3)   # True, потому что имя и возраст совпадают
@@ -99,6 +105,9 @@ def main():
     print(p1 <= p3)   # True, потому что возраст одинаковый
     print(p1 > p2)    # True, потому что 30 > 25
     print(p1 >= p3)   # True, потому что возраст одинаковый
+    print(p1 == p4)
+    print(f'Alice age is 30? {p1 == 30}')
+    print(p1)
 
 
 if __name__ == "__main__":
