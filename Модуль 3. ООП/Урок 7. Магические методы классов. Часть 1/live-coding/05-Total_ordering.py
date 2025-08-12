@@ -21,14 +21,18 @@ class Box:
         self.volume = volume
 
     def __eq__(self, other):
-        if not isinstance(other, Box):
-            return NotImplemented
-        return self.volume == other.volume
+        if isinstance(other, Box):
+            return self.volume == other.volume
+        if isinstance(other, int):
+            return self.volume == int
+        return NotImplemented
 
     def __lt__(self, other):
-        if not isinstance(other, Box):
-            return NotImplemented
-        return self.volume < other.volume
+        if isinstance(other, Box):
+            return self.volume < other.volume
+        if isinstance(other, int):
+            return self.volume < int
+        return NotImplemented
 
     def __str__(self):
         return f"Box({self.volume})"
