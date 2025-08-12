@@ -20,6 +20,19 @@
 # 5. Добавить @staticmethod validate_status(status) — проверяет, что статус — непустая строка.
 
 class Task:
+    def __init__(self, title, description):
+        self.__title = title
+        self.__description = description
+        self._status = "new"
+
+    @title.setter
+    def title(self, title):
+        self.__title = title
+
+    @description.setter
+    def description(self, description):
+        self.__description = description
+
     """
     Базовый класс задачи.
     Приватные атрибуты: __title, __description

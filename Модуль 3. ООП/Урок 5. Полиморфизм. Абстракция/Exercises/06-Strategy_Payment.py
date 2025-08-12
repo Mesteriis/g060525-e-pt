@@ -95,21 +95,21 @@ def main():
     checkout.set_payment_method(paypal)
     checkout.process_payment()
 
-    print()
+
 
     # Пример: платим через кредитную карту
     card = CreditCard("1234567890123456")
     checkout.set_payment_method(card)
     checkout.process_payment()
 
-    print()
+
 
     # Пример: платим криптовалютой
     crypto = CryptoWallet("eth")
     checkout.set_payment_method(crypto)
     checkout.process_payment()
 
-    print()
+
 
     # Пример ошибки: передаём неправильный тип
     try:
