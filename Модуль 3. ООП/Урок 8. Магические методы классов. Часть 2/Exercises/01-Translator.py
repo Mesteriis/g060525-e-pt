@@ -14,6 +14,7 @@ import os
 
 class Translator:
     def __init__(self):
+<<<<<<< HEAD
         # Словарь переводов: {английское_слово: перевод}
         self._dictionary = {}
         self._missing_log = "missing.log"
@@ -46,6 +47,24 @@ class Translator:
         """Записывает отсутствующее слово в файл missing.log."""
         with open(self._missing_log, "a", encoding="utf-8") as f:
             f.write(f"Слово '{eng}' отсутствует\n")
+=======
+        self.data = {}
+
+    def __setitem__(self, eng, rus):  # <-- обязательное имя
+        self.data[eng] = rus
+
+    def __getitem__(self, eng):
+        if eng in self.data:
+            return self.data[eng]
+        else:
+            with open("missing.log", "a", encoding="utf-8") as f:
+                f.write(f"Слово {eng} отсутствует\n")
+            return "[нет перевода]"
+
+    def __delitem__(self, eng):
+        if eng in self.data:
+            del self.data[eng]
+>>>>>>> c6e885671318df7d340dad4d39bd5cc815199a93
 
 
 # ===== Пример использования =====
