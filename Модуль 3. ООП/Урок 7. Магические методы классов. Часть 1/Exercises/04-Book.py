@@ -16,7 +16,39 @@
 # len(books)  # 2
 
 class Book:
-    pass
+    """
+    Класс Book представляет книгу по названию и автору.
+    Использует __eq__ и __hash__, чтобы объекты можно было сравнивать и хранить в set/dict без дубликатов.
+    """
+
+    def __init__(self, title: str, author: str):
+        """Инициализация приватных атрибутов."""
+        if not isinstance(title, str) or not isinstance(author, str):
+            raise TypeError("Название и автор должны быть строками")
+        self.__title = title
+        self.__author = author
+
+    def get_description(self) -> str:
+        """Возвращает строку вида '<название> — <автор>'."""
+        return f"{self.__title} — {self.__author}"
+
+    def __eq__(self, other):
+        """Две книги равны, если у них одинаковое название и автор."""
+        if isinstance(other, Book):
+            return self.__title == other.__title and self.__author == other.__author
+        return NotImplemented
+
+    def __hash__(self):
+        """
+        Возвращает хэш объекта.
+        Это нужно, чтобы Book можно было хранить в set или использовать как ключ в dict.
+        Хэш строим на основе кортежа (название, автор).
+        """
+        return hash((self.__title, self.__author))
+
+    def __str__(self):
+        """Возвращает человекочитаемый формат (для print)."""
+        return self.get_description()
 
 
 # ---------------- Пример использования ----------------

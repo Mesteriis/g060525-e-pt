@@ -54,8 +54,6 @@ from copy import deepcopy
 #     - копируется сам словарь и все вложенные в него объекты, включая вложенные списки, словари и т.д.
 #     - изменения в копии НЕ затрагивают оригинал даже во вложенных структурах.
 
-
-
 class CatalogItem:
     """
     Хешируемый элемент каталога с неизменяемой идентичностью (sku + locale)
@@ -67,50 +65,65 @@ class CatalogItem:
     """
 
     def __init__(self, sku, locale, attrs=None):
-        pass
+        if not isinstance(sku, str) or not sku.strip():
+            raise ValueError("sku должен быть непустой строкой")
+        if not isinstance(locale, str) or not self._valid_locale(locale):
+            raise ValueError("locale должен быть в формате 'AA_bb', например 'RU_ru'")
+
+        self.__sku = sku.strip()
+        self.__locale = locale.strip()
+        self.__attrs = dict(attrs) if attrs else {}
 
     @property
     def sku(self):
-        pass
+        return self.__sku
 
     @property
     def locale(self):
-        pass
+        return self.__locale
 
     def set_attr(self, key, value):
-        pass
+        if not isinstance(key, str) or not key:
+            raise ValueError("Ключ атрибута должен быть непустой строкой")
+        self.__attrs[key] = value
 
     def get_attr(self, key, default=None):
-        pass
+        return self.__attrs.get(key, default)
 
     def del_attr(self, key):
-        pass
+        return self.__attrs.pop(key, None) is not None
 
     def attrs_copy(self):
-        pass
+        return deepcopy(self.__attrs)
 
     def __eq__(self, other):
-        pass
+        if type(other) is type(self):
+            return (self.__sku, self.__locale) == (other.__sku, other.__locale)  # type: ignore[attr-defined]
+        return NotImplemented
 
     def __hash__(self):
-        pass
+        return hash((self.__sku, self.__locale))
 
     def __repr__(self):
-        pass
+        return f"CatalogItem(sku={self.__sku!r}, locale={self.__locale!r}, attrs={self.__attrs!r})"
 
     def __str__(self):
-        pass
+        return f"[{self.__sku}|{self.__locale}] attrs={len(self.__attrs)}"
 
     def copy_with(self, **new_attrs):
-        pass
+        merged = self.attrs_copy()
+        merged.update(new_attrs)
+        return CatalogItem(self.__sku, self.__locale, merged)
 
     @staticmethod
     def _valid_locale(value):
-        pass
+        if "_" not in value:
+            return False
+        left, _, right = value.partition("_")
+        return bool(left) and bool(right)
 
 
 class SubCatalogItem(CatalogItem):
-    """Подкласс для проверки «строгого» равенства по типу."""
     pass
 
 
@@ -147,3 +160,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
