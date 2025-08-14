@@ -11,13 +11,17 @@ import random
 
 class DiceRoller:
     def __init__(self, rolls):
-        pass
+        self.rolls = rolls
+        self._current_roll = 0
 
     def __iter__(self):
-        pass
+        return self
 
     def __next__(self):
-        pass
+        if self._current_roll >= self.rolls:
+            raise StopIteration
+        self._current_roll += 1
+        return random.randint(1, 6)
 
 
 # ===== Пример использования =====
