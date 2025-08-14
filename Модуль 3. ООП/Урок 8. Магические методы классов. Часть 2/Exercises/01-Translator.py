@@ -13,7 +13,39 @@
 import os
 
 class Translator:
-    pass
+    def __init__(self):
+        # Словарь переводов: {английское_слово: перевод}
+        self._dictionary = {}
+        self._missing_log = "missing.log"
+
+    def __setitem__(self, eng, rus):
+        """Добавить или изменить перевод слова.
+        Перевод может быть строкой или списком переводов."""
+        if isinstance(rus, (str, list)):
+            self._dictionary[eng] = rus
+        else:
+            raise TypeError("Перевод должен быть строкой или списком строк.")
+
+    def __getitem__(self, eng):
+        """Вернуть перевод слова.
+        Если перевода нет → вернуть '[нет перевода]' и записать в missing.log."""
+        if eng in self._dictionary:
+            return self._dictionary[eng]
+        else:
+            self._log_missing(eng)
+            return "[нет перевода]"
+
+    def __delitem__(self, eng):
+        """Удалить слово из словаря."""
+        if eng in self._dictionary:
+            del self._dictionary[eng]
+        else:
+            print(f"Слово '{eng}' отсутствует в словаре")
+
+    def _log_missing(self, eng):
+        """Записывает отсутствующее слово в файл missing.log."""
+        with open(self._missing_log, "a", encoding="utf-8") as f:
+            f.write(f"Слово '{eng}' отсутствует\n")
 
 
 # ===== Пример использования =====
