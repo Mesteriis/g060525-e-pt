@@ -11,3 +11,40 @@
 # Идея: имитируем реальный склад, где при установке количества
 # 0 товар автоматически списывается, а отсутствие позиции
 # не приводит к ошибке.
+
+class Warehouse:
+    def __init__(self):
+        pass
+
+    def __setitem__(self, sku, qty):
+        pass
+
+    def __getitem__(self, sku):
+        pass
+
+    def __delitem__(self, sku):
+        pass
+
+
+# ===== Пример использования =====
+warehouse = Warehouse()
+
+# Добавление товара
+warehouse["A101"] = 50
+warehouse["B202"] = 15
+print(warehouse["A101"])  # 50
+
+# Обновление количества
+warehouse["A101"] = 30
+print(warehouse["A101"])  # 30
+
+# Автоматическое удаление при qty = 0
+warehouse["B202"] = 0
+print(warehouse["B202"])  # 0
+
+# Удаление с сообщением
+del warehouse["A101"]  # Товар A101 удалён
+print(warehouse["A101"])  # 0
+
+# Удаление несуществующего товара
+del warehouse["C303"]  # Товар C303 отсутствует на складе

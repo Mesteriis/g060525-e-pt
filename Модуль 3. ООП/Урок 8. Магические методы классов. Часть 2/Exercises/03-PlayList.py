@@ -6,3 +6,26 @@
 # Когда треки заканчиваются — StopIteration.
 #
 # Идея: симуляция музыкального плеера с последовательным воспроизведением.
+
+# Класс Playlist — симуляция музыкального плеера
+# Методы:
+#   __iter__ — возвращает сам объект (итератор).
+#   __next__ — при каждом вызове возвращает следующий трек и выводит сообщение.
+#       Если треки закончились — StopIteration.
+
+class Playlist:
+    pass
+
+# ===== Пример использования =====
+def main():
+    playlist = Playlist([
+        "The Beatles — Hey Jude",
+        "Nirvana — Smells Like Teen Spirit",
+        "Queen — Bohemian Rhapsody"
+    ])
+
+    for song in playlist:
+        pass  # вывод идёт в __next__
+
+if __name__ == "__main__":
+    main()
