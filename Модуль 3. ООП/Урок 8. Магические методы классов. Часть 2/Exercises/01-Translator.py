@@ -13,7 +13,23 @@
 import os
 
 class Translator:
-    pass
+    def __init__(self):
+        self.data = {}
+
+    def __setitem__(self, eng, rus):  # <-- обязательное имя
+        self.data[eng] = rus
+
+    def __getitem__(self, eng):
+        if eng in self.data:
+            return self.data[eng]
+        else:
+            with open("missing.log", "a", encoding="utf-8") as f:
+                f.write(f"Слово {eng} отсутствует\n")
+            return "[нет перевода]"
+
+    def __delitem__(self, eng):
+        if eng in self.data:
+            del self.data[eng]
 
 
 # ===== Пример использования =====
