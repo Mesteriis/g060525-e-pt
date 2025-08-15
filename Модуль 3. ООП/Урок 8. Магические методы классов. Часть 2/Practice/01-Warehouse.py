@@ -14,16 +14,12 @@
 
 class Warehouse:
     def __init__(self):
-        pass
 
     def __setitem__(self, sku, qty):
-        pass
 
     def __getitem__(self, sku):
-        pass
 
     def __delitem__(self, sku):
-        pass
 
 
 # ===== Пример использования =====

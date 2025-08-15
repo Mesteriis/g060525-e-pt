@@ -38,7 +38,57 @@ class Task:
     Приватные атрибуты: __title, __description
     Защищённый атрибут: _status (по умолчанию "новая")
     """
-    pass
+
+    def __init__(self, title: str, description: str, status: str = "новая"):
+        # используем сет-подобную валидацию внутри конструктора
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError("title должен быть непустой строкой")
+        if not isinstance(description, str) or not description.strip():
+            raise ValueError("description должен быть непустой строкой")
+        if not self.validate_status(status):
+            raise ValueError("status должен быть непустой строкой")
+
+        self.__title = title.strip()          # приватно
+        self.__description = description.strip()  # приватно
+        self._status = status.strip()         # защищённо
+
+    def __str__(self) -> str:
+        """Красивое текстовое представление задачи."""
+        return f"Задача: {self.__title} — {self._status}"
+
+    # --- Бизнес-методы ---
+
+    def set_status(self, new_status: str) -> None:
+        """
+        Меняет статус задачи. Принимает непустую строку.
+        """
+        if not self.validate_status(new_status):
+            raise ValueError("new_status должен быть непустой строкой")
+        self._status = new_status.strip()
+
+    def get_info(self) -> tuple[str, str]:
+        """
+        Возвращает кортеж (title, description).
+        Обратите внимание: напрямую приватные поля не отдаём на запись.
+        """
+        return self.__title, self.__description
+
+    # --- Вспомогательные конструкторы и валидаторы ---
+
+    @classmethod
+    def create_with_default(cls):
+        """
+        Фабричный метод: создаёт задачу с дефолтными значениями.
+        Статус по умолчанию — "новая".
+        """
+        return cls("Новая задача", "Описание по умолчанию")
+
+    @staticmethod
+    def validate_status(status) -> bool:
+        """
+        Проверяет, что статус — непустая строка (минимальная валидация).
+        """
+        return isinstance(status, str) and bool(status.strip())
 
 
 # Пример использования

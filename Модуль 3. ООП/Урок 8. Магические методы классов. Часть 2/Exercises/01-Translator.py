@@ -1,19 +1,11 @@
-
 import os
 
 class Translator:
     def __init__(self):
         self.data = {}
 
-    def __setitem__(self, eng: str, rus):
-        if isinstance(rus, str):
-            self.data[eng] = [rus]
-        elif isinstance(rus, list) and all(isinstance(item, str) for item in rus):
             self.data[eng] = rus
-        else:
-            raise TypeError("Перевод должен быть строкой или списком строк.")
 
-    def __getitem__(self, eng: str):
         if eng in self.data:
             return self.data[eng]
         else:
@@ -21,11 +13,8 @@ class Translator:
                 f.write(f"Слово {eng} отсутствует\n")
             return "[нет перевода]"
 
-    def __delitem__(self, eng: str):
         if eng in self.data:
             del self.data[eng]
-
-
 
 
 # ===== Пример использования =====
