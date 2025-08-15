@@ -14,12 +14,27 @@
 
 class Warehouse:
     def __init__(self):
+        # словарь для хранения товаров: {sku: qty}
+        self._items = {}
 
     def __setitem__(self, sku, qty):
+        if qty < 0:
+            raise ValueError('Количество не может быть отрицательным')
+        if qty == 0:
+            # del self._items[sku]
+            self._items.pop(sku, None)
+        else:
+            self._items[sku] = qty
 
     def __getitem__(self, sku):
+        return self._items.get(sku, 0)
 
     def __delitem__(self, sku):
+        if sku in self._items:
+            del self._items[sku]
+            print(f'Товар {sku} удалён')
+        else:
+            print(f'Товар {sku} отсутствует на складе')
 
 
 # ===== Пример использования =====

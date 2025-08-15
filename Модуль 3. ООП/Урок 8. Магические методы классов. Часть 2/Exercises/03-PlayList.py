@@ -14,7 +14,24 @@
 #       Если треки закончились — StopIteration.
 
 class Playlist:
-    pass
+    def __init__(self, tracks):
+        self.tracks = tracks
+        self._index = 0  # текущая позиция трека
+
+    def __iter__(self):
+        """Возвращает сам объект итератора"""
+        return self
+
+    def __next__(self):
+        """Возвращает следующий трек.
+        Если треков больше нет — завершает итерацию."""
+        if self._index >= len(self.tracks):
+            raise StopIteration
+        track = self.tracks[self._index]
+        self._index += 1
+        print(f"Сейчас играет: {track}")
+        return track
+
 
 # ===== Пример использования =====
 def main():
