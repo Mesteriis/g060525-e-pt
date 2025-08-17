@@ -39,7 +39,7 @@ class TodoList:
 
 
     def __getattr__ (self , name):
-        return self.tasks
+        return "Не задано"
 
 
 todo = TodoList()
