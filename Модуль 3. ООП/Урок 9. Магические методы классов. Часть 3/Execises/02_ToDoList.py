@@ -54,4 +54,3 @@ todo.tasks.append("Йога")
 print(todo.tasks)
 
 
-
