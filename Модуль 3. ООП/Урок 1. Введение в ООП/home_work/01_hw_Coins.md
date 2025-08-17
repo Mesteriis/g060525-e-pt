@@ -13,11 +13,22 @@ import random
 
 class Coin:
     def __init__(self):
-        self.side = None
+        self.side = None 
 
     def flip(self) -> None:
+    self.side = random.choice(["heads", "tails"])
+    
+n = init(input("Видіть кількість монет "))
+coins = [Coin() for _ in range _(n)]
+for coin in coins:
+    coin.flip()
+
+heads_count = sum(1 for coin in coins if coin.side == 'heads')
+tails_count = sum(1 for coin in coins if coin.side == 'tails')
+print(f"Орел: {heads_percent:.2f}%, Решка: {tails_percent:.2f}%") це зараз що сталося
         """
         Подбрасывание монетки. # heads-орел/tails-решка
         """
         self.side = ...  # random: heads/tails
-```
+
+

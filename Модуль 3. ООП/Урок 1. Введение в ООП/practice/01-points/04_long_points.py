@@ -15,12 +15,19 @@ points = [Point(2, 7), Point(12, 70), Point(5, -2), Point(10, -16), Point(-12, 0
 
 zero_point = Point(0, 0)
 
-max_dist = 0
-max_point = points[0]
+min_distance = float('inf')
+point_b = None
 
-for point in points:
-    if point.dist_to(zero_point) > max_dist:
-        max_dist = point.dist_to(zero_point)
-        max_point = point
+for i in range(len(points)):
+    for j in range(i + 1, len(points)):
+        dist = points[i].dist_to(points[j])
+        if dist < min_distance:
+            min_distance = dist
+            point_a = points[i]
+            point_b = points[j]
 
-print(f"Координаты наиболее удаленной точки = x:{max_point.x} y:{max_point.y}")
+# Виводимо результат
+print(f"Найближчі точки: A({point_a.x}, {point_a.y}) і B({point_b.x}, {point_b.y})")
+print(f"Відстань між ними: {min_distance:.2f}")
+
+
